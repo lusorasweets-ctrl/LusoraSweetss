@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LusoraSweets - Şirniyyatlar</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #FFB6C1 0%, #FFF8DC 25%, #FFFACD 50%, #FFF8DC 75%, #FFB6C1 100%);
+            min-height: 100vh;
+            padding-bottom: 150px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        .falling-emojis {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .emoji {
+            position: absolute;
+            font-size: 30px;
+            animation: fall linear infinite;
+            opacity: 0.7;
+        }
+
+        @keyframes fall {
+            0% {
+                top: -10%;
+                transform: translateX(0) rotate(0deg);
+            }
+            100% {
+                top: 110%;
+                transform: translateX(50px) rotate(360deg);
+            }
+        }
+
+        header {
+            background: linear-gradient(135deg, #FF69B4, #FFB6C1, #FFC0CB);
+            padding: 25px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 15px rgba(255, 105, 180, 0.3);
+            position: relative;
+            z-index: 100;
+        }
+
+        .header-content {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo {
+            font-size: 45px;
+            line-height: 1;
+            animation: bounce 2s ease-in-out infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        h1 {
+            font-size: 32px;
+            font-weight: bold;
+            background: linear-gradient(90deg, #FFB6C1, #FFFACD, #FFFFFF, #FFFACD, #FFB6C1);
+            background-size: 200% 100%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: shimmer 3s linear infinite;
+            text-shadow: 2px 2px 4px rgba(255, 182, 193, 0.5);
+            letter-spacing: 2px;
+        }
+
+        @keyframes shimmer {
+            0% {
+                background-position: -200% 0;
+            }
+            100% {
+                background-position: 200% 0;
+            }
+        }
+
+        .hamburger {
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 35px;
+            height: 30px;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            z-index: 1000;
+        }
+
+        .hamburger span {
+            display: block;
+            height: 4px;
+            background: white;
+            border-radius: 2px;
+            transition: 0.3s;
+        }
+
+        .hamburger.active span:nth-child(1) {
+            transform: rotate(45deg) translate(8px, 8px);
+        }
+
+        .hamburger.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .hamburger.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(8px, -8px);
+        }
+
+        .menu {
+            position: fixed;
+            right: -100%;
+            top: 0;
+            width: 280px;
+            height: 100vh;
+            background: linear-gradient(180deg, #FFB6C1, #FFC0CB, #FFE4E1);
+            padding: 80px 30px 30px;
+            transition: 0.3s;
+            box-shadow: -4px 0 15px rgba(255, 105, 180, 0.3);
+            z-index: 999;
+            overflow-y: auto;
+        }
+
+        .menu.active {
+            right: 0;
+        }
+
+        .menu-info {
+            color: #8B4789;
+            line-height: 1.8;
+            margin-bottom: 30px;
+        }
+
+        .menu-info h3 {
+            font-size: 22px;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #FF69B4;
+            padding-bottom: 10px;
+            background: linear-gradient(90deg, #FF69B4, #FFB6C1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .menu-info p {
+            font-size: 15px;
+            margin-bottom: 10px;
+            font-weight: 500;
+        }
+
+        .contact-button {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #FF69B4, #FFB6C1);
+            color: white;
+            text-align: center;
+            text-decoration: none;
+            border-radius: 25px;
+            font-size: 16px;
+            font-weight: bold;
+            margin-top: 20px;
+            box-shadow: 0 4px 10px rgba(255, 105, 180, 0.4);
+            transition: 0.3s;
+        }
+
+        .contact-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 15px rgba(255, 105, 180, 0.6);
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 30px auto;
+            padding: 0 20px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .catalog-title {
+            text-align: center;
+            font-size: 36px;
+            background: linear-gradient(90deg, #FF69B4, #FFB6C1, #FFFACD);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 30px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+            font-weight: bold;
+        }
+
+        .total-summary {
+            position: fixed;
+            top: 85px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: linear-gradient(135deg, #FFB6C1, #FFC0CB);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 25px;
+            font-size: 18px;
+            font-weight: bold;
+            box-shadow: 0 4px 10px rgba(255, 105, 180, 0.4);
+            z-index: 99;
+            display: none;
+        }
+
+        .total-summary.show {
+            display: block;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 20px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 6px 15px rgba(255, 105, 180, 0.2);
+            border: 3px solid;
+            border-image: linear-gradient(45deg, #FFB6C1, #FFFACD, #FFFFFF, #FFFACD, #FFB6C1) 1;
+            animation: borderGlow 3s linear infinite;
+            position: relative;
+            transition: transform 0.3s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(255, 105, 180, 0.3);
+        }
+
+        @keyframes borderGlow {
+            0% {
+                border-image: linear-gradient(45deg, #FFB6C1, #FFFACD, #FFFFFF, #FFFACD, #FFB6C1) 1;
+            }
+            25% {
+                border-image: linear-gradient(45deg, #FFFACD, #FFFFFF, #FFFACD, #FFB6C1, #FFFACD) 1;
+            }
+            50% {
+                border-image: linear-gradient(45deg, #FFFFFF, #FFFACD, #FFB6C1, #FFFACD, #FFFFFF) 1;
+            }
+            75% {
+                border-image: linear-gradient(45deg, #FFFACD, #FFB6C1, #FFFACD, #FFFFFF, #FFFACD) 1;
+            }
+            100% {
+                border-image: linear-gradient(45deg, #FFB6C1, #FFFACD, #FFFFFF, #FFFACD, #FFB6C1) 1;
+            }
+        }
+
+        .product-emoji {
+            font-size: 120px;
+            text-align: center;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .product-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .product-name-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .product-name {
+            font-size: 22px;
+            font-weight: bold;
+            color: #8B4789;
+        }
+
+        .info-btn {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #FFB6C1, #FF69B4);
+            color: white;
+            border: none;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: 0.3s;
+        }
+
+        .info-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 2px 8px rgba(255, 105, 180, 0.4);
+        }
+
+        .product-description {
+            font-size: 14px;
+            color: #666;
+            font-style: italic;
+            margin-bottom: 15px;
+        }
+
+        .product-price {
+            font-size: 20px;
+            color: #FF69B4;
+            font-weight: bold;
+        }
+
+        .product-controls {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .quantity-control {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: linear-gradient(135deg, #FFE4E1, #FFF0F5);
+            padding: 8px 12px;
+            border-radius: 25px;
+        }
+
+        .qty-btn {
+            width: 32px;
+            height: 32px;
+            border: none;
+            background: linear-gradient(135deg, #FFB6C1, #FF69B4);
+            color: white;
+            font-size: 18px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .qty-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 2px 8px rgba(255, 105, 180, 0.4);
+        }
+
+        .qty-display {
+            font-size: 18px;
+            font-weight: bold;
+            min-width: 30px;
+            text-align: center;
+            color: #8B4789;
+        }
+
+        .total-price {
+            font-size: 16px;
+            color: #FF1493;
+            font-weight: bold;
+        }
+
+        .order-button {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: linear-gradient(135deg, #FF69B4, #FFB6C1, #FFC0CB);
+            color: white;
+            padding: 18px 50px;
+            border: none;
+            border-radius: 30px;
+            font-size: 22px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 6px 20px rgba(255, 105, 180, 0.5);
+            transition: 0.3s;
+            z-index: 100;
+        }
+
+        .order-button:hover {
+            transform: translateX(-50%) scale(1.05);
+            box-shadow: 0 8px 25px rgba(255, 105, 180, 0.6);
+        }
+
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            display: none;
+            z-index: 998;
+        }
+
+        .overlay.active {
+            display: block;
+        }
+
+        .popup {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            background: linear-gradient(135deg, #FFF0F5, #FFE4E1, #FFF8DC);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(255, 105, 180, 0.4);
+            z-index: 1001;
+            max-width: 400px;
+            width: 90%;
+            transition: transform 0.3s;
+        }
+
+        .popup.active {
+            transform: translate(-50%, -50%) scale(1);
+        }
+
+        .popup-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .popup-title {
+            font-size: 24px;
+            font-weight: bold;
+            color: #8B4789;
+        }
+
+        .popup-close {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #FFB6C1, #FF69B4);
+            color: white;
+            border: none;
+            font-size: 20px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: 0.3s;
+        }
+
+        .popup-close:hover {
+            transform: rotate(90deg);
+        }
+
+        .popup-content {
+            color: #666;
+            font-size: 16px;
+            line-height: 1.8;
+        }
+
+        .popup-emoji {
+            font-size: 80px;
+            text-align: center;
+            margin-bottom: 15px;
+        }
+
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 24px;
+            }
+
+            .logo {
+                font-size: 36px;
+            }
+
+            .product-name {
+                font-size: 18px;
+            }
+
+            .catalog-title {
+                font-size: 28px;
+            }
+
+            .product-emoji {
+                font-size: 100px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="falling-emojis" id="fallingEmojis"></div>
+
+    <header>
+        <div class="header-content">
+            <div class="logo">🧁</div>
+            <h1>LusoraSweets</h1>
+        </div>
+        
+        <div class="hamburger" id="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </header>
+
+    <div class="total-summary" id="totalSummary">
+        Cəmi: 0.00 AZN
+    </div>
+
+    <div class="overlay" id="overlay"></div>
+
+    <div class="menu" id="menu">
+        <div class="menu-info">
+            <h3>LusoraSweets</h3>
+            <p>Sərfəli və keyfiyyətli şirniyyatların ünvanı</p>
+        </div>
+        <div class="menu-info">
+            <h3>Əlaqə</h3>
+            <p>Bizimlə əlaqə saxlayın</p>
+            <a href="https://wa.me/994519346596" class="contact-button" target="_blank">
+                📞 İş Birliyi Üçün
+            </a>
+        </div>
+    </div>
+
+    <div class="popup" id="popup">
+        <div class="popup-header">
+            <div class="popup-title" id="popupTitle"></div>
+            <button class="popup-close" onclick="closePopup()">×</button>
+        </div>
+        <div class="popup-emoji" id="popupEmoji"></div>
+        <div class="popup-content" id="popupContent"></div>
+    </div>
+
+    <div class="container">
+        <h2 class="catalog-title">🍰 Kataloq 🍰</h2>
+
+        <div class="product-card">
+            <span class="product-emoji">🥯</span>
+            <div class="product-header">
+                <div class="product-name-wrapper">
+                    <div class="product-name">Məktəbli bulkusu</div>
+                    <button class="info-btn" onclick="showInfo(0)">?</button>
+                </div>
+                <div class="product-price">0.40 AZN</div>
+            </div>
+            <div class="product-description">Təzə bişmiş, xoş ətirli və dadlı</div>
+            <div class="product-controls">
+                <div class="quantity-control">
+                    <button class="qty-btn" onclick="changeQty(0, -1)">−</button>
+                    <div class="qty-display" id="qty-0">0</div>
+                    <button class="qty-btn" onclick="changeQty(0, 1)">+</button>
+                </div>
+                <div class="total-price" id="total-0">0.00 AZN</div>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <span class="product-emoji">🥐</span>
+            <div class="product-header">
+                <div class="product-name-wrapper">
+                    <div class="product-name">Kruvassan</div>
+                    <button class="info-btn" onclick="showInfo(1)">?</button>
+                </div>
+                <div class="product-price">0.50 AZN</div>
+            </div>
+            <div class="product-description">Xırtıldayan, yağlı və ləzzətli</div>
+            <div class="product-controls">
+                <div class="quantity-control">
+                    <button class="qty-btn" onclick="changeQty(1, -1)">−</button>
+                    <div class="qty-display" id="qty-1">0</div>
+                    <button class="qty-btn" onclick="changeQty(1, 1)">+</button>
+                </div>
+                <div class="total-price" id="total-1">0.00 AZN</div>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <span class="product-emoji">🥟</span>
+            <div class="product-header">
+                <div class="product-name-wrapper">
+                    <div class="product-name">Kətə</div>
+                    <button class="info-btn" onclick="showInfo(2)">?</button>
+                </div>
+                <div class="product-price">0.50 AZN</div>
+            </div>
+            <div class="product-description">Ənənəvi dad, təbii tərkib</div>
+            <div class="product-controls">
+                <div class="quantity-control">
+                    <button class="qty-btn" onclick="changeQty(2, -1)">−</button>
+                    <div class="qty-display" id="qty-2">0</div>
+                    <button class="qty-btn" onclick="changeQty(2, 1)">+</button>
+                </div>
+                <div class="total-price" id="total-2">0.00 AZN</div>
+            </div>
+        </div>
+    </div>
+
+    <button class="order-button" onclick="placeOrder()">🛒 Seçib Al</button>
+
+    <script>
+        const products = [
+            { 
+                name: 'Məktəbli bulkusu', 
+                price: 0.40, 
+                qty: 0,
+                emoji: '🥯',
+                info: 'Təzə un və keyfiyyətli maya ilə hazırlanır. Səhər tezdən bişirilir və isti-isti sizə çatdırılır. Uşaqlar üçün ideal səhər yeməyi. Tərkibində təbii maddələr var.'
+            },
+            { 
+                name: 'Kruvassan', 
+                price: 0.50, 
+                qty: 0,
+                emoji: '🥐',
+                info: 'Fransız resepti üzrə hazırlanır. Xırtıldayan qatları və zəngin yağlı dadı ilə seçilir. Səhər qəhvəsi ilə mükəmməl uyğunlaşır. Təzə kərə yağı ilə bişirilir.'
+            },
+            { 
+                name: 'Kətə', 
+                price: 0.50, 
+                qty: 0,
+                emoji: '🥟',
+                info: 'Ənənəvi Azərbaycan şirniyyatı. Təbii tərkibli və ev dadında. Xüsusi resept üzrə hazırlanır. İçərisində təbii qoz və şəkər var.'
+            }
+        ];
+
+        const hamburger = document.getElementById('hamburger');
+        const menu = document.getElementById('menu');
+        const overlay = document.getElementById('overlay');
+        const popup = document.getElementById('popup');
+        const totalSummary = document.getElementById('totalSummary');
+
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            menu.classList.toggle('active');
+            overlay.classList.toggle('active');
+        });
+
+        overlay.addEventListener('click', () => {
+            hamburger.classList.remove('active');
+            menu.classList.remove('active');
+            overlay.classList.remove('active');
+            closePopup();
+        });
+
+        function updateTotalSummary() {
+            let totalAmount = 0;
+            products.forEach(product => {
+                totalAmount += product.qty * product.price;
+            });
+
+            if (totalAmount > 0) {
+                totalSummary.textContent = `Cəmi: ${totalAmount.toFixed(2)} AZN`;
+                totalSummary.classList.add('show');
+            } else {
+                totalSummary.classList.remove('show');
+            }
+        }
+
+       function changeQty(index, change) {
+            products[index].qty = Math.max(0, products[index].qty + change);
+            document.getElementById(`qty-${index}`).textContent = products[index].qty;
+            
+            const total = products[index].qty * products[index].price;
+            document.getElementById(`total-${index}`).textContent = total.toFixed(2) + ' AZN';
+            
+            updateTotalSummary();
+        }
+
+        function showInfo(index) {
+            const product = products[index];
+            document.getElementById('popupTitle').textContent = product.name;
+            document.getElementById('popupEmoji').textContent = product.emoji;
+            document.getElementById('popupContent').textContent = product.info;
+            popup.classList.add('active');
+            overlay.classList.add('active');
+        }
+
+        function closePopup() {
+            popup.classList.remove('active');
+            if (!menu.classList.contains('active')) {
+                overlay.classList.remove('active');
+            }
+        }
+
+        function placeOrder() {
+            let orderText = 'Salam! Sifariş vermək istəyirəm:\n\n';
+            let hasOrder = false;
+            let totalAmount = 0;
+
+            products.forEach(product => {
+                if (product.qty > 0) {
+                    hasOrder = true;
+                    const itemTotal = product.qty * product.price;
+                    totalAmount += itemTotal;
+                    orderText += `${product.name} - ${product.qty} ədəd (${itemTotal.toFixed(2)} AZN)\n`;
+                }
+            });
+
+            if (!hasOrder) {
+                alert('Zəhmət olmasa məhsul seçin!');
+                return;
+            }
+
+            orderText += `\nCəmi: ${totalAmount.toFixed(2)} AZN`;
+
+            const phoneNumber = '+994519346596';
+            const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(orderText)}`;
+            
+            window.open(whatsappUrl, '_blank');
+        }
+
+        // Falling emojis animation
+        const emojis = ['🥐', '🧁', '🍰', '🥯', '🍪', '🥟'];
+        const fallingContainer = document.getElementById('fallingEmojis');
+
+        function createFallingEmoji() {
+            const emoji = document.createElement('div');
+            emoji.className = 'emoji';
+            emoji.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+            emoji.style.left = Math.random() * 100 + '%';
+            emoji.style.animationDuration = (Math.random() * 3 + 5) + 's';
+            emoji.style.animationDelay = Math.random() * 2 + 's';
+            
+            fallingContainer.appendChild(emoji);
+
+            setTimeout(() => {
+                emoji.remove();
+            }, 8000);
+        }
+
+        // Create emojis periodically
+        setInterval(createFallingEmoji, 800);
+        
+        // Initial emojis
+        for (let i = 0; i < 10; i++) {
+            setTimeout(createFallingEmoji, i * 300);
+        }
+    </script>
+</body>
+</html> 
